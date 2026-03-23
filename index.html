@@ -1,46 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Genrator</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="container">
-     <div class="screen active" , id="start-screen">
+      <div class="screen active"  id="start-screen">
         <h1>Quiz Time!</h1>
-     <p>Test your knowledge with these fun questions</p>
-     <button id="start-btn">Start Quiz</button>
-     </div>
-       <div class="screen" id="quiz-screen">
-          <div class="quiz-header">
-           <h2 id="question-text">Question </h2>
+        <p>Test your knowledge with these fun questions</p>
+        <p>Best score: <span id="high-score">0</span></p>
+        <div class="options">
+          <select id="category">
+            <option value="">Any Category</option>
+            <option value="9">General Knowledge</option>
+            <option value="17">Science</option>
+            <option value="18">Computers</option>
+            <option value="19">Mathematics</option>
+            <option value="21">Sports</option>
+            <option value="22">Geography</option>
+            <option value="23">History</option>
+          </select>
+          <select id="difficulty">
+            <option value="">Any Difficult</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <select id="amount">
+            <option value="5">5 Questions</option>
+            <option value="10">10 Questions</option>
+            <option value="15">15 Questions</option>
+          </select>
+        </div>
+        <button id="start-btn">Start Quiz</button>
+      </div>
+      <div class="screen" id="quiz-screen">
+        <div class="quiz-header">
+          <div class="timer-container"><span id="timer">15</span>s</div>
+          <h2 id="question-text">Question</h2>
           <div class="quiz-info">
-              <p>
-                Question <span id="current-question">1</span>  of <span id="total-questions">7</span>
-              </p>
-              <p>
-                Score: <span id="score">0</span>
-              </p>
+            <p>
+              Question <span id="current-question">1</span> of
+              <span id="total-questions">5</span>
+            </p>
+            <p>Score: <span id="score">0</span></p>
           </div>
-          </div>
-          <div id="answers-container" class="answers-container">
-            <!-- answers will be here from js -->
-          </div>
-          <div class="progress-bar">
-            <div class="progress"  id="progress"></div>
-          </div>
-       </div>
-       <div class="screen" id="result-screen">
+        </div>
+        <div id="answers-container" class="answers-container">
+          <!-- answers will be here from js -->
+        </div>
+        <div class="progress-bar">
+          <div class="progress" id="progress"></div>
+        </div>
+      </div>
+      <!-- result screen -->
+      <div class="screen" id="result-screen">
         <h1>Quiz Results</h1>
         <div class="result-info">
-            <p>You scored <span id="final-score">0</span> out of <span id="max-score">5</span></p>
-            <div id="result-message">Good job!</div>
+          <p>
+            You scored <span id="final-score">0</span> out of
+            <span id="max-score">5</span>
+          </p>
+          <div id="result-message">Good job!</div>
         </div>
-        <button id="restart-btn">Restart Quiz</button>
-       </div>
+        <button id="restart-btn">Play again!</button>
+      </div>
     </div>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
